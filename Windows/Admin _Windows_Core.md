@@ -5,6 +5,8 @@
 
 * __Sur serveur Core "Ctrl+Alt+Suprr" permet d'ouvrir le gestionnaire des tâches puis d'avoir la fenêtre "executer".__
 
+* **Certaines des commandes nécessitent Powershell 7 ou supérieur**
+
 ---
 
 <br>
@@ -420,18 +422,20 @@ Set-NetConnectionProfile -Name "Livebox-EF48" -NetworkCategory Private
 
 <br>
 
+### Ping une machine en continu
+
+```powershell
+Test-Connection 192.168.1.1 -Repeat
+```
+version bat
+```bat
+ping /t 192.168.1.1
+```
+
 ### Pinguer certaines machines
 ```powershell
 1, 2, 17 | % {Test-Connection 192.168.1.$_ -Count 2}  | select Destination, Status | ft
 ```
-
-
-### Tester l'écoute d'un port sur un intervalle de machines (Scan TCP)
-```powershell
-17..25 | % { Test-NetConnection 192.168.1.$_ -Port 445 } | ? TcpTestSucceeded | Select ComputerName
-```
-
-<br>
 
 ### Choix de la carte réseau pour un ping 
 Où IP source = carte réseau souhaitée
@@ -442,6 +446,14 @@ version bat (`-S` = Source)
 ```bat
 ping -S 192.168.51.245 192.168.51.253
 ```
+
+<br>
+
+### Tester l'écoute d'un port sur un intervalle de machines (Scan TCP)
+```powershell
+17..25 | % { Test-NetConnection 192.168.1.$_ -Port 445 } | ? TcpTestSucceeded | Select ComputerName
+```
+
 
 <br>
 
